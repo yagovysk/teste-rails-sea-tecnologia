@@ -161,6 +161,12 @@ Apenas system tests:
 bundle exec rails test test/system
 ```
 
+Lint de codigo (estilo e espacamento):
+
+```powershell
+bin/lint
+```
+
 ## 7. Decisoes tecnicas
 
 - Devise para autenticacao:

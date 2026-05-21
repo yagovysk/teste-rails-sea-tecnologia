@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby.exe
+require "bundler/setup"
+
+# Wrapper padrão para lint do projeto.
+exec Gem.ruby, File.expand_path("rubocop", __dir__), *ARGV
