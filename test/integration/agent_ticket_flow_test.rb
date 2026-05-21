@@ -42,6 +42,13 @@ class AgentTicketFlowTest < ActionDispatch::IntegrationTest
     assert_match(/Conta criada pelo admin/, response.body)
   end
 
+  test "unauthenticated agent area redirects to agent portal" do
+    get agent_tickets_path
+
+    assert_response :redirect
+    assert_redirected_to agent_sign_in_path
+  end
+
   test "portal login blocks role mismatch" do
     post agent_sign_in_path, params: {
       user: {

@@ -2,7 +2,7 @@ module Agent
   class TicketsController < ApplicationController
     PER_PAGE = 10
 
-    before_action :authenticate_user!
+    before_action :authenticate_agent_portal!
     before_action :ensure_agent_or_admin!
     before_action :set_ticket, only: %i[show assign change_status]
 
@@ -60,6 +60,12 @@ module Agent
     end
 
     private
+
+    def authenticate_agent_portal!
+      return if user_signed_in?
+
+      redirect_to agent_sign_in_path
+    end
 
     def set_ticket
       @ticket = policy_scope(Ticket).find(params[:id])

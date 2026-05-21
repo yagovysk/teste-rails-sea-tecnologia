@@ -104,6 +104,8 @@ Este repositorio inclui launcher pronto para Windows em path com acento:
 
 - `bin/dev.cmd`
 - `bin/dev.ps1`
+- `bin/test.cmd`
+- `bin/test.ps1`
 - `Procfile.windows.dev`
 
 ### 5.1 Pre-requisitos
@@ -143,6 +145,12 @@ A aplicacao sobe com servidor Rails e watcher do Tailwind via Foreman.
 
 ## 6. Como rodar os testes
 
+Forma recomendada no Windows (usa path ASCII e variaveis de banco do projeto):
+
+```powershell
+.\bin\test.cmd
+```
+
 Suite completa:
 
 ```powershell
@@ -166,6 +174,41 @@ Lint de codigo (estilo e espacamento):
 ```powershell
 bin/lint
 ```
+
+## 6.2 Checklist rapido de entrega
+
+Antes de compartilhar com recrutador, valide:
+
+1. setup concluido com `bundle install` e `rails db:create db:migrate db:seed`
+2. app sobe com `bin/dev.cmd` sem erro de PID
+3. portais de login abrem:
+   - `http://127.0.0.1:5000/customer/sign_in`
+   - `http://127.0.0.1:5000/agent/sign_in`
+   - `http://127.0.0.1:5000/admin/sign_in`
+4. testes passam com `bin/test.cmd`
+5. lint passa com `bin/lint`
+6. preview de emails abre em `http://127.0.0.1:5000/letter_opener`
+
+## 6.3 Troubleshooting (Windows)
+
+- Erro de conexao no teste (porta 5432):
+  - use `bin/test.cmd` (ele configura `POSTGRES_PORT=5435`)
+- Erro "A server is already running (pid ...)":
+  - remova `X:\tmp\pids\server.pid` e suba novamente com `bin/dev.cmd`
+- Projeto em pasta com acento/caracter especial:
+  - use sempre os launchers `bin/dev.cmd` e `bin/test.cmd` (mapeiam para `X:`)
+
+## 6.4 Visualizar emails em desenvolvimento (letter_opener_web)
+
+O projeto usa `letter_opener_web` no ambiente de desenvolvimento para facilitar validacao funcional dos emails.
+
+Passos:
+
+1. iniciar a aplicacao com `bin/dev.cmd`
+2. executar uma acao que dispare email (ex.: criar conta de cliente, criar/atualizar ticket)
+3. abrir no navegador: `http://127.0.0.1:5000/letter_opener`
+
+Nesta pagina voce consegue abrir cada email gerado e inspecionar assunto, remetente, destinatarios e corpo HTML/texto.
 
 ## 7. Decisoes tecnicas
 

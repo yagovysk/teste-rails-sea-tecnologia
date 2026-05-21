@@ -2,7 +2,7 @@ module Customer
   class TicketsController < ApplicationController
     PER_PAGE = 10
 
-    before_action :authenticate_user!
+    before_action :authenticate_customer_portal!
     before_action :ensure_customer!
     before_action :set_ticket, only: %i[show edit update close]
 
@@ -79,6 +79,12 @@ module Customer
     end
 
     private
+
+    def authenticate_customer_portal!
+      return if user_signed_in?
+
+      redirect_to customer_sign_in_path
+    end
 
     def set_ticket
       @ticket = policy_scope(Ticket).find(params[:id])

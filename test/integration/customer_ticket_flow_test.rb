@@ -61,6 +61,13 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
     assert_equal [ @admin.email, @agent.email ].sort, team_notification.to.sort
   end
 
+  test "unauthenticated customer area redirects to customer portal" do
+    get customer_tickets_path
+
+    assert_response :redirect
+    assert_redirected_to customer_sign_in_path
+  end
+
   test "customer can open and update ticket" do
     sign_in @customer
 
