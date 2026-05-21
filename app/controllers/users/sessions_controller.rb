@@ -52,7 +52,7 @@ module Users
         sign_in(resource_name, resource)
         respond_with resource, location: after_sign_in_path_for(resource)
       else
-        flash.now[:alert] = "Email ou senha invalidos."
+        flash.now[:alert] = @inactive_message || "Email/usuario ou senha invalidos."
         self.resource = resource_class.new(sign_in_params)
         clean_up_passwords(resource)
 
@@ -63,13 +63,22 @@ module Users
 
     def authenticate_for_portal
       credentials = sign_in_params
-      email = credentials[:email].to_s.downcase
+      login = credentials[:login].presence || credentials[:email]
+      normalized_login = login.to_s.strip.downcase
       password = credentials[:password].to_s
 
-      candidate = resource_class.find_for_authentication(email: email)
+      candidate = resource_class.where("LOWER(email) = :value OR LOWER(username) = :value", value: normalized_login).first
       return unless candidate&.valid_password?(password)
+      unless candidate.active_for_authentication?
+        @inactive_message = I18n.t("devise.failure.#{candidate.inactive_message}")
+        return
+      end
 
       candidate
+    end
+
+    def sign_in_params
+      params.fetch(resource_name, {}).permit(:login, :email, :password, :remember_me)
     end
   end
 end

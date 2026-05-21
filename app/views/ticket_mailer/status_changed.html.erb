@@ -1,0 +1,14 @@
+<p>Ola <%= @ticket.customer.name %>,</p>
+
+<p>O status do seu ticket foi atualizado.</p>
+
+<ul>
+  <li><strong>Ticket:</strong> #<%= @ticket.id %> - <%= @ticket.title %></li>
+  <li><strong>Status anterior:</strong> <%= @previous_status.to_s.humanize %></li>
+  <li><strong>Novo status:</strong> <%= @current_status.to_s.humanize %></li>
+</ul>
+
+<p>
+  Voce pode acompanhar em:
+  <%= link_to customer_ticket_url(@ticket), customer_ticket_url(@ticket) %>
+</p>

@@ -37,7 +37,8 @@ module Customer
       authorize!(@ticket, :create?)
 
       if @ticket.save
-        redirect_to customer_ticket_path(@ticket), notice: "Ticket criado com sucesso."
+        TeamNotificationService.notify_customer_ticket_created(@ticket)
+        redirect_to customer_ticket_path(@ticket), notice: "Ticket enviado."
       else
         render :new, status: :unprocessable_entity
       end
@@ -51,7 +52,8 @@ module Customer
       authorize!(@ticket, :update?)
 
       if @ticket.update(ticket_params)
-        redirect_to customer_ticket_path(@ticket), notice: "Ticket atualizado com sucesso."
+        TeamNotificationService.notify_customer_ticket_updated(@ticket)
+        redirect_to customer_ticket_path(@ticket), notice: "Ticket alterado."
       else
         render :edit, status: :unprocessable_entity
       end

@@ -1,0 +1,7 @@
+<p>Um cliente enviou comentario em um ticket.</p>
+
+<ul>
+  <li><strong>Ticket:</strong> #<%= @ticket.id %> - <%= @ticket.title %></li>
+  <li><strong>Cliente:</strong> <%= @ticket.customer.name %> (<%= @ticket.customer.email %>)</li>
+  <li><strong>Comentario:</strong> <%= @comment.body %></li>
+</ul>

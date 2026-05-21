@@ -7,8 +7,8 @@
       <%= hidden_field_tag :portal, "agent" %>
 
       <div class="mt-4">
-        <%= f.label :email, "Email", class: "mb-1 block text-sm font-semibold text-slate-700" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" %>
+        <%= f.label :login, "Email ou nome de usuario", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+        <%= f.text_field :login, autofocus: true, autocomplete: "username", required: true, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" %>
       </div>
 
       <div class="mt-4">

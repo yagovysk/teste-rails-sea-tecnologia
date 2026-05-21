@@ -5,6 +5,7 @@ class TicketTest < ActiveSupport::TestCase
     Comment.delete_all
     Ticket.delete_all
     User.delete_all
+    ActionMailer::Base.deliveries.clear
 
     @customer = User.create!(
       name: "Cliente Modelo",
@@ -44,5 +45,17 @@ class TicketTest < ActiveSupport::TestCase
     assert ticket.update(status: :in_progress)
     assert ticket.update(status: :resolved)
     assert ticket.update(status: :closed)
+  end
+
+  test "sends email to customer when status changes" do
+    ticket = Ticket.create!(title: "Erro D", description: "Detalhes", priority: :medium, customer: @customer)
+
+    assert_difference("ActionMailer::Base.deliveries.size", 1) do
+      ticket.update!(status: :in_progress)
+    end
+
+    email = ActionMailer::Base.deliveries.last
+    assert_equal [ @customer.email ], email.to
+    assert_match(/Atualizacao do ticket/, email.subject)
   end
 end

@@ -43,6 +43,10 @@ module Admin
         params_to_update = params_to_update.except(:password, :password_confirmation)
       end
 
+      if params_to_update[:email].present? && params_to_update[:email] != @customer.email
+        @customer.skip_reconfirmation!
+      end
+
       if @customer.update(params_to_update)
         redirect_to admin_customer_path(@customer), notice: "Customer atualizado com sucesso."
       else
@@ -63,7 +67,7 @@ module Admin
     end
 
     def customer_params
-      params.require(:user).permit(:name, :email, :password, :password_confirmation)
+      params.require(:user).permit(:name, :username, :email, :password, :password_confirmation)
     end
 
     def ensure_admin!

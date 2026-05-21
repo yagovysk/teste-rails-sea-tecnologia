@@ -20,6 +20,11 @@
     <%= f.email_field :email, required: true, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
   </div>
 
+  <div>
+    <%= f.label :username, "Nome de usuario", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+    <%= f.text_field :username, required: true, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+  </div>
+
   <div class="grid gap-4 md:grid-cols-2">
     <div>
       <%= f.label :password, "Senha", class: "mb-1 block text-sm font-semibold text-slate-700" %>

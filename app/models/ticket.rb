@@ -21,6 +21,7 @@ class Ticket < ApplicationRecord
   has_many :comments, dependent: :destroy
 
   before_validation :assign_due_at, on: :create
+  after_update_commit :notify_customer_status_change, if: :saved_change_to_status?
 
   validates :title, presence: true, length: { maximum: 160 }
   validates :description, presence: true
@@ -48,5 +49,13 @@ class Ticket < ApplicationRecord
     return if allowed.include?(next_status)
 
     errors.add(:status, "transition from #{previous_status} to #{next_status} is not allowed")
+  end
+
+  def notify_customer_status_change
+    TicketMailer.with(
+      ticket: self,
+      previous_status: status_before_last_save,
+      current_status: status
+    ).status_changed.deliver_now
   end
 end

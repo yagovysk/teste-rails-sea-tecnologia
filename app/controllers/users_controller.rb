@@ -6,12 +6,12 @@ class UsersController < ApplicationController
     authorize!(User, :index?)
     users = policy_scope(User).order(:id)
 
-    render json: users.as_json(only: %i[id name email role created_at updated_at])
+    render json: users.as_json(only: %i[id name username email role created_at updated_at])
   end
 
   def show
     authorize!(@user, :show?)
-    render json: @user.as_json(only: %i[id name email role created_at updated_at])
+    render json: @user.as_json(only: %i[id name username email role created_at updated_at])
   end
 
   def create
@@ -19,7 +19,7 @@ class UsersController < ApplicationController
     user = User.new(user_params)
 
     if user.save
-      render json: user.as_json(only: %i[id name email role]), status: :created
+      render json: user.as_json(only: %i[id name username email role]), status: :created
     else
       render json: { errors: user.errors.full_messages }, status: :unprocessable_entity
     end
@@ -33,7 +33,7 @@ class UsersController < ApplicationController
     end
 
     if @user.update(user_params)
-      render json: @user.as_json(only: %i[id name email role])
+      render json: @user.as_json(only: %i[id name username email role])
     else
       render json: { errors: @user.errors.full_messages }, status: :unprocessable_entity
     end
@@ -52,7 +52,7 @@ class UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :role, :password, :password_confirmation)
+    params.require(:user).permit(:name, :username, :email, :role, :password, :password_confirmation)
   end
 
   def role_change?

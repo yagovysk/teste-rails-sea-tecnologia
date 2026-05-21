@@ -1,0 +1,7 @@
+<p>Um cliente alterou um ticket.</p>
+
+<ul>
+  <li><strong>Ticket:</strong> #<%= @ticket.id %> - <%= @ticket.title %></li>
+  <li><strong>Cliente:</strong> <%= @ticket.customer.name %> (<%= @ticket.customer.email %>)</li>
+  <li><strong>Status:</strong> <%= @ticket.status.humanize %></li>
+</ul>

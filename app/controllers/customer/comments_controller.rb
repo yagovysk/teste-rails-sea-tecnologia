@@ -12,6 +12,7 @@ module Customer
       authorize!(@comment, :create?)
 
       if @comment.save
+        TeamNotificationService.notify_customer_comment_created(@comment)
         @comments = policy_scope(@ticket.comments).order(:created_at)
 
         respond_to do |format|

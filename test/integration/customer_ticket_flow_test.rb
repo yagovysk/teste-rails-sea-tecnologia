@@ -5,9 +5,29 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
     Comment.delete_all
     Ticket.delete_all
     User.delete_all
+    ActionMailer::Base.deliveries.clear
+
+    @admin = User.create!(
+      name: "Admin One",
+      username: "admin.one",
+      email: "admin_flow@example.com",
+      role: :admin,
+      password: "Password123!",
+      password_confirmation: "Password123!"
+    )
+
+    @agent = User.create!(
+      name: "Agent One",
+      username: "agent.one",
+      email: "agent_flow@example.com",
+      role: :agent,
+      password: "Password123!",
+      password_confirmation: "Password123!"
+    )
 
     @customer = User.create!(
       name: "Customer One",
+      username: "customer.one",
       email: "customer_flow@example.com",
       role: :customer,
       password: "Password123!",
@@ -20,6 +40,7 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
       post "/users", params: {
         user: {
           name: "Novo Cliente",
+          username: "novo.cliente",
           email: "novo_customer@example.com",
           password: "Password123!",
           password_confirmation: "Password123!"
@@ -30,7 +51,14 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
     assert_response :redirect
     follow_redirect!
     assert_response :success
-    assert_match(/Meus Tickets/, response.body)
+    assert_match(/Conta criada com sucesso/, response.body)
+
+    team_notification = ActionMailer::Base.deliveries.find do |email|
+      email.subject.include?("Conta criada com sucesso")
+    end
+
+    assert team_notification.present?
+    assert_equal [ @admin.email, @agent.email ].sort, team_notification.to.sort
   end
 
   test "customer can open and update ticket" do
@@ -49,6 +77,12 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
     ticket = Ticket.order(:id).last
     assert_redirected_to customer_ticket_path(ticket)
 
+    created_notification = ActionMailer::Base.deliveries.find do |email|
+      email.subject.include?("Ticket enviado pelo cliente")
+    end
+    assert created_notification.present?
+    assert_equal [ @admin.email, @agent.email ].sort, created_notification.to.sort
+
     patch customer_ticket_path(ticket), params: {
       ticket: {
         title: "Checkout falhando - atualizado",
@@ -61,6 +95,12 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
     ticket.reload
     assert_equal "Checkout falhando - atualizado", ticket.title
     assert_equal "urgent", ticket.priority
+
+    updated_notification = ActionMailer::Base.deliveries.find do |email|
+      email.subject.include?("Ticket alterado pelo cliente")
+    end
+    assert updated_notification.present?
+    assert_equal [ @admin.email, @agent.email ].sort, updated_notification.to.sort
   end
 
   test "customer can comment and close after resolved" do
@@ -70,7 +110,8 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
       title: "Problema de login",
       description: "Nao entra na conta",
       priority: :medium,
-      customer: @customer
+      customer: @customer,
+      agent: @agent
     )
 
     assert_difference("Comment.count", 1) do
@@ -78,6 +119,12 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
         comment: { body: "Tenho mais detalhes do erro" }
       }
     end
+
+    comment_notification = ActionMailer::Base.deliveries.find do |email|
+      email.subject.include?("Comentario enviado pelo cliente")
+    end
+    assert comment_notification.present?
+    assert_equal [ @admin.email, @agent.email ].sort, comment_notification.to.sort
 
     ticket.update!(status: :in_progress)
     ticket.update!(status: :resolved)
