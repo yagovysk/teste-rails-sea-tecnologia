@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   rescue_from Authorization::NotAuthorizedError, with: :render_forbidden
+  rescue_from ActionController::InvalidAuthenticityToken, with: :handle_invalid_authenticity_token
 
   private
 
@@ -19,7 +20,7 @@ class ApplicationController < ActionController::Base
   def after_sign_in_path_for(resource)
     return customer_tickets_path if resource.respond_to?(:customer?) && resource.customer?
     return agent_tickets_path if resource.respond_to?(:agent?) && resource.agent?
-    return admin_users_path if resource.respond_to?(:admin?) && resource.admin?
+    return admin_dashboard_path if resource.respond_to?(:admin?) && resource.admin?
 
     tickets_path
   end
@@ -38,6 +39,21 @@ class ApplicationController < ActionController::Base
   end
 
   def render_forbidden
-    head :forbidden
+    respond_to do |format|
+      format.html do
+        flash.now[:alert] = "Voce nao tem permissao para executar esta acao."
+        render "errors/forbidden", status: :forbidden
+      end
+      format.any { head :forbidden }
+    end
+  end
+
+  def handle_invalid_authenticity_token
+    reset_session
+
+    respond_to do |format|
+      format.html { redirect_to unauthenticated_root_path, alert: "Sua sessao expirou. Tente novamente." }
+      format.any { head :unprocessable_entity }
+    end
   end
 end

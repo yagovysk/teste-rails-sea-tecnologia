@@ -35,4 +35,16 @@ class TeamNotificationMailer < ApplicationMailer
       subject: "Comentario enviado pelo cliente no ticket ##{@ticket.id}"
     )
   end
+
+  def ticket_sla_alert
+    @ticket = params[:ticket]
+    @sla_state = params[:sla_state]
+
+    subject_state = @sla_state == "overdue" ? "SLA estourado" : "SLA em alerta"
+
+    mail(
+      to: params[:recipients],
+      subject: "#{subject_state} no ticket ##{@ticket.id}"
+    )
+  end
 end

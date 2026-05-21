@@ -71,6 +71,42 @@ class AgentTicketFlowTest < ActionDispatch::IntegrationTest
     assert_match(/Use o login de agente\/admin/, response.body)
   end
 
+  test "agent portal shows friendly message for invalid credentials" do
+    post agent_sign_in_path, params: {
+      user: {
+        login: "nao.existe@example.com",
+        password: "SenhaInvalida123!"
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_match(/Email\/usuario ou senha invalidos/, response.body)
+  end
+
+  test "agent portal shows friendly message for blank credentials" do
+    post agent_sign_in_path, params: {
+      user: {
+        login: "",
+        password: ""
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_match(/Email\/usuario ou senha invalidos/, response.body)
+  end
+
+  test "admin can login through admin portal and is redirected to admin area" do
+    post admin_sign_in_path, params: {
+      user: {
+        login: @admin.email,
+        password: "Password123!"
+      }
+    }
+
+    assert_response :redirect
+    assert_redirected_to admin_dashboard_path
+  end
+
   test "admin can create an agent account" do
     sign_in @admin
 

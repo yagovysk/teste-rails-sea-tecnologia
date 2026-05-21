@@ -68,6 +68,30 @@ class CustomerTicketFlowTest < ActionDispatch::IntegrationTest
     assert_redirected_to customer_sign_in_path
   end
 
+  test "customer portal shows friendly message for invalid credentials" do
+    post customer_sign_in_path, params: {
+      user: {
+        login: "nao.existe@example.com",
+        password: "SenhaInvalida123!"
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_match(/Email\/usuario ou senha invalidos/, response.body)
+  end
+
+  test "customer portal shows friendly message for blank credentials" do
+    post customer_sign_in_path, params: {
+      user: {
+        login: "",
+        password: ""
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_match(/Email\/usuario ou senha invalidos/, response.body)
+  end
+
   test "customer can open and update ticket" do
     sign_in @customer
 

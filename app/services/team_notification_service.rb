@@ -29,6 +29,15 @@ class TeamNotificationService
     TeamNotificationMailer.with(comment: comment, recipients: recipients).customer_comment_created.deliver_now
   end
 
+  def self.notify_ticket_sla_alert(ticket, sla_state)
+    return unless %w[warning overdue].include?(sla_state)
+
+    recipients = recipients_for_ticket(ticket)
+    return if recipients.empty?
+
+    TeamNotificationMailer.with(ticket: ticket, sla_state: sla_state, recipients: recipients).ticket_sla_alert.deliver_now
+  end
+
   def self.recipients_for_ticket(ticket)
     emails = User.where(role: :admin).pluck(:email)
 

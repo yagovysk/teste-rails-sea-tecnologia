@@ -1,0 +1,9 @@
+<p>Alerta de SLA para acompanhamento do time.</p>
+
+<ul>
+  <li><strong>Ticket:</strong> #<%= @ticket.id %> - <%= @ticket.title %></li>
+  <li><strong>Cliente:</strong> <%= @ticket.customer.name %> (<%= @ticket.customer.email %>)</li>
+  <li><strong>Status do SLA:</strong> <%= @sla_state.humanize %></li>
+  <li><strong>Status do ticket:</strong> <%= @ticket.status.humanize %></li>
+  <li><strong>Vencimento:</strong> <%= @ticket.due_at&.strftime("%Y-%m-%d %H:%M") || "Sem prazo" %></li>
+</ul>

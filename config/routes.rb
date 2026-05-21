@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   namespace :admin do
+    get "dashboard", to: "dashboard#index", as: :dashboard
     resources :users, controller: "/users"
     resources :customers
   end

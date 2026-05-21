@@ -31,7 +31,7 @@
             <%= link_to "Tickets do Cliente", customer_tickets_path, class: "ui-btn-nav" if current_user.customer? %>
             <%= link_to "Painel do Agente", agent_tickets_path, class: "ui-btn-nav" if current_user.agent? || current_user.admin? %>
             <%= link_to "Clientes (Admin)", admin_customers_path, class: "ui-btn-nav" if current_user.admin? %>
-            <%= link_to "Usuarios (Admin)", admin_users_path, class: "ui-btn-nav" if current_user.admin? %>
+            <%= link_to "Painel Admin", admin_dashboard_path, class: "ui-btn-nav" if current_user.admin? %>
             <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "ui-btn ui-btn-ghost", form_class: "inline" %>
           </nav>
         <% else %>

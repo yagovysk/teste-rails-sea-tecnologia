@@ -43,7 +43,9 @@ module Agent
     end
 
     def ensure_agent_or_admin!
-      head :forbidden unless current_user&.agent? || current_user&.admin?
+      return if current_user&.agent? || current_user&.admin?
+
+      render_forbidden
     end
   end
 end

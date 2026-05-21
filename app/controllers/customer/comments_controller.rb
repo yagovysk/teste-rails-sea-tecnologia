@@ -45,7 +45,9 @@ module Customer
     end
 
     def ensure_customer!
-      head :forbidden unless current_user&.customer?
+      return if current_user&.customer?
+
+      render_forbidden
     end
   end
 end
