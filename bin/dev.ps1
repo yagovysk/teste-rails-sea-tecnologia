@@ -17,6 +17,7 @@ $env:LANG = "en_US.UTF-8"
 $env:LC_ALL = "en_US.UTF-8"
 $env:RUBYOPT = "-EUTF-8:UTF-8"
 $env:DISABLE_BOOTSNAP = "1"
+$env:DISABLE_PUMA_TMP_RESTART = "1"
 
 $env:POSTGRES_HOST = "127.0.0.1"
 $env:POSTGRES_PORT = "5435"

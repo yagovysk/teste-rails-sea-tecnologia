@@ -31,7 +31,8 @@ threads threads_count, threads_count
 port ENV.fetch("PORT", 3000)
 
 # Allow puma to be restarted by `bin/rails restart` command.
-plugin :tmp_restart
+# On Windows launcher we disable this plugin to avoid restart exec issues.
+plugin :tmp_restart unless ENV["DISABLE_PUMA_TMP_RESTART"] == "1"
 
 # Run the Solid Queue supervisor inside of Puma for single-server deployments
 plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]

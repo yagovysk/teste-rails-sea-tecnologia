@@ -60,6 +60,23 @@ a:hover {
   text-decoration: underline;
 }
 
+a.ui-btn-primary,
+a.ui-btn-primary:visited,
+a.ui-btn-primary:hover,
+a.ui-btn-primary:focus {
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* Requested: keep "Criar conta" text white on the ghost button in landing */
+a.ui-btn-ghost,
+a.ui-btn-ghost:visited,
+a.ui-btn-ghost:hover,
+a.ui-btn-ghost:focus {
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
 .page {
   max-width: 1080px;
   margin: 20px auto;
