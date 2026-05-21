@@ -1,0 +1,19 @@
+<% if @comment.persisted? %>
+  <%= turbo_stream.update "comments_list" do %>
+    <ul class="comments-list">
+      <%= render partial: "customer/comments/comment", collection: @comments, as: :comment %>
+    </ul>
+  <% end %>
+
+  <%= turbo_stream.replace "comment_form" do %>
+    <%= turbo_frame_tag "comment_form" do %>
+      <%= render "customer/comments/form", ticket: @ticket, comment: @ticket.comments.new %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.replace "comment_form" do %>
+    <%= turbo_frame_tag "comment_form" do %>
+      <%= render "customer/comments/form", ticket: @ticket, comment: @comment %>
+    <% end %>
+  <% end %>
+<% end %>

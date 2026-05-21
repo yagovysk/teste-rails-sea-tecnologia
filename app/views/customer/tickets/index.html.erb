@@ -1,0 +1,42 @@
+<section>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Meus Tickets</h1>
+    <%= link_to "Novo Ticket", new_customer_ticket_path, class: "ui-btn ui-btn-primary" %>
+  </div>
+
+  <div class="mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <%= form_with url: customer_tickets_path, method: :get, data: { turbo_frame: "tickets_results", controller: "filter-form", "filter-form-delay-value": 350 }, class: "grid gap-3 md:grid-cols-[1fr_auto]" do |f| %>
+      <div>
+        <%= f.label :q, "Buscar ticket", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+        <%= f.search_field :q, value: @query, placeholder: "Titulo ou descricao", data: { action: "input->filter-form#submitDebounced", "filter-form-target": "search" }, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+      </div>
+      <%= f.hidden_field :status, value: @status_filter %>
+      <div class="flex items-end">
+        <%= f.submit "Buscar", class: "ui-btn ui-btn-ghost" %>
+      </div>
+    <% end %>
+
+    <div class="mt-3 flex flex-wrap gap-2">
+      <%= link_to "Pendentes", customer_tickets_path(status: "open", q: @query), data: { turbo_frame: "tickets_results" }, class: "rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-50" %>
+      <%= link_to "Resolvidos", customer_tickets_path(status: "resolved", q: @query), data: { turbo_frame: "tickets_results" }, class: "rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-50" %>
+      <%= link_to "Fechados", customer_tickets_path(status: "closed", q: @query), data: { turbo_frame: "tickets_results" }, class: "rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-50" %>
+      <%= link_to "Todos", customer_tickets_path(status: "all", q: @query), data: { turbo_frame: "tickets_results" }, class: "rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 hover:bg-slate-50" %>
+    </div>
+  </div>
+
+  <%= turbo_frame_tag "tickets_results" do %>
+    <%= render "tickets_table", tickets: @tickets %>
+
+    <% if @total_pages > 1 %>
+      <div class="mt-3 flex items-center gap-2">
+        <% if @page > 1 %>
+          <%= link_to "Anterior", customer_tickets_path(request.query_parameters.merge(page: @page - 1)), data: { turbo_frame: "tickets_results" }, class: "ui-btn ui-btn-ghost" %>
+        <% end %>
+        <span class="text-sm font-medium text-slate-600">Pagina <%= @page %> de <%= @total_pages %></span>
+        <% if @page < @total_pages %>
+          <%= link_to "Proxima", customer_tickets_path(request.query_parameters.merge(page: @page + 1)), data: { turbo_frame: "tickets_results" }, class: "ui-btn ui-btn-ghost" %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</section>

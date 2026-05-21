@@ -1,0 +1,28 @@
+<section class="mx-auto max-w-2xl">
+  <div class="mb-4 flex items-center justify-between">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Cliente #<%= @customer.id %></h1>
+    <%= link_to "Voltar", admin_customers_path, class: "ui-btn ui-btn-ghost" %>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <dl class="grid gap-3 text-sm">
+      <div>
+        <dt class="font-semibold text-slate-600">Nome</dt>
+        <dd class="text-slate-900"><%= @customer.name %></dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-600">Email</dt>
+        <dd class="text-slate-900"><%= @customer.email %></dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-600">Perfil</dt>
+        <dd class="text-slate-900"><%= @customer.role %></dd>
+      </div>
+    </dl>
+
+    <div class="mt-4 flex items-center gap-2">
+      <%= link_to "Editar", edit_admin_customer_path(@customer), class: "ui-btn ui-btn-primary" %>
+      <%= button_to "Excluir", admin_customer_path(@customer), method: :delete, data: { turbo_confirm: "Tem certeza que deseja excluir este cliente?" }, class: "ui-btn ui-btn-danger" %>
+    </div>
+  </div>
+</section>

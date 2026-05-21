@@ -1,0 +1,61 @@
+class UsersController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_user, only: %i[show update destroy]
+
+  def index
+    authorize!(User, :index?)
+    users = policy_scope(User).order(:id)
+
+    render json: users.as_json(only: %i[id name email role created_at updated_at])
+  end
+
+  def show
+    authorize!(@user, :show?)
+    render json: @user.as_json(only: %i[id name email role created_at updated_at])
+  end
+
+  def create
+    authorize!(User, :create?)
+    user = User.new(user_params)
+
+    if user.save
+      render json: user.as_json(only: %i[id name email role]), status: :created
+    else
+      render json: { errors: user.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if role_change?
+      authorize!(@user, :change_role?)
+    else
+      authorize!(@user, :update?)
+    end
+
+    if @user.update(user_params)
+      render json: @user.as_json(only: %i[id name email role])
+    else
+      render json: { errors: @user.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    authorize!(@user, :destroy?)
+    @user.destroy!
+    head :no_content
+  end
+
+  private
+
+  def set_user
+    @user = User.find(params[:id])
+  end
+
+  def user_params
+    params.require(:user).permit(:name, :email, :role, :password, :password_confirmation)
+  end
+
+  def role_change?
+    params[:user].is_a?(ActionController::Parameters) && params[:user].key?(:role)
+  end
+end

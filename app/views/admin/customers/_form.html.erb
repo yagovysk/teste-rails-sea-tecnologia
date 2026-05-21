@@ -1,0 +1,39 @@
+<%= form_with model: [:admin, customer], class: "space-y-4" do |f| %>
+  <% if customer.errors.any? %>
+    <div class="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+      <p class="font-semibold">Corrija os erros:</p>
+      <ul class="mt-1 list-inside list-disc">
+        <% customer.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "Nome", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+    <%= f.text_field :name, required: true, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+  </div>
+
+  <div>
+    <%= f.label :email, "Email", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+    <%= f.email_field :email, required: true, class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <div>
+      <%= f.label :password, "Senha", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+      <%= f.password_field :password, autocomplete: "new-password", class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, "Confirmacao de senha", class: "mb-1 block text-sm font-semibold text-slate-700" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "block w-full rounded-md border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= f.submit class: "ui-btn ui-btn-primary" %>
+    <%= link_to "Cancelar", admin_customers_path, class: "ui-btn ui-btn-ghost" %>
+  </div>
+<% end %>

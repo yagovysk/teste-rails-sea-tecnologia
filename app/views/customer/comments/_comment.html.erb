@@ -1,0 +1,7 @@
+<li id="<%= dom_id(comment) %>" class="comment-item">
+  <div>
+    <strong><%= comment.author.name %>:</strong>
+    <span><%= comment.body %></span>
+  </div>
+  <small><%= l(comment.created_at, format: :short) %></small>
+</li>

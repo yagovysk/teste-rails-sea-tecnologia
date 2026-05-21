@@ -1,0 +1,10 @@
+<li id="<%= dom_id(comment) %>" class="comment-item <%= 'internal-comment' if comment.internal %>">
+  <div>
+    <strong><%= comment.author.name %>:</strong>
+    <span><%= comment.body %></span>
+  </div>
+  <% if comment.internal %>
+    <small class="badge badge-internal">Nota interna</small>
+  <% end %>
+  <small><%= l(comment.created_at, format: :short) %></small>
+</li>

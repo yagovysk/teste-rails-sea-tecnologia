@@ -1,0 +1,5 @@
+<%= turbo_stream.replace "agent_ticket_status" do %>
+  <%= turbo_frame_tag "agent_ticket_status" do %>
+    <%= render "status_panel", ticket: @ticket, allowed_statuses: Ticket::STATUS_TRANSITIONS.fetch(@ticket.status, []) %>
+  <% end %>
+<% end %>

@@ -1,0 +1,31 @@
+<%= form_with model: [:customer, ticket], local: true do |f| %>
+  <% if ticket.errors.any? %>
+    <div>
+      <h3><%= pluralize(ticket.errors.count, "erro") %> impediram salvar:</h3>
+      <ul>
+        <% ticket.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Titulo" %><br>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :description, "Descricao" %><br>
+    <%= f.text_area :description, rows: 6, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :priority, "Prioridade" %><br>
+    <%= f.select :priority, Ticket.priorities.keys.map { |p| [p.humanize, p] }, {}, required: true %>
+  </div>
+
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

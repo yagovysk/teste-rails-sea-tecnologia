@@ -1,0 +1,28 @@
+<section class="page agent-page">
+  <p>
+    <%= link_to "Voltar", agent_tickets_path, class: "link-btn" %>
+  </p>
+
+  <%= turbo_frame_tag "agent_ticket_status" do %>
+    <%= render "status_panel", ticket: @ticket, allowed_statuses: @allowed_statuses %>
+  <% end %>
+
+  <div class="card comments-card">
+    <h2>Comentarios</h2>
+
+    <%= turbo_frame_tag "agent_comments_list" do %>
+      <% if @comments.any? %>
+        <ul class="comments-list">
+          <%= render partial: "agent/comments/comment", collection: @comments, as: :comment %>
+        </ul>
+      <% else %>
+        <p class="empty-state">Ainda nao ha comentarios.</p>
+      <% end %>
+    <% end %>
+
+    <h3>Adicionar comentario</h3>
+    <%= turbo_frame_tag "agent_comment_form" do %>
+      <%= render "agent/comments/form", ticket: @ticket, comment: @comment %>
+    <% end %>
+  </div>
+</section>

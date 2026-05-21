@@ -1,0 +1,28 @@
+<%= form_with model: [:agent, ticket, comment] do |f| %>
+  <% if comment.errors.any? %>
+    <div class="error-box">
+      <strong>Corrija os erros:</strong>
+      <ul>
+        <% comment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :body, "Comentario" %><br>
+    <%= f.text_area :body, rows: 4, required: true, class: "input-textarea" %>
+  </div>
+
+  <div>
+    <%= f.label :internal do %>
+      <%= f.check_box :internal %>
+      Marcar como nota interna (visivel apenas para agentes e admins)
+    <% end %>
+  </div>
+
+  <div>
+    <%= f.submit "Enviar comentario", class: "btn btn-primary" %>
+  </div>
+<% end %>

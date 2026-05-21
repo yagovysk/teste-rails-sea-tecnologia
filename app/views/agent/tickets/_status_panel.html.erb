@@ -1,0 +1,27 @@
+<div class="card ticket-status" id="agent-ticket-status-panel">
+  <h1>Ticket #<%= ticket.id %></h1>
+
+  <ul class="meta-list">
+    <li><strong>Titulo:</strong> <%= ticket.title %></li>
+    <li><strong>Descricao:</strong> <%= ticket.description %></li>
+    <li><strong>Prioridade:</strong> <span class="badge badge-priority"><%= ticket.priority.humanize %></span></li>
+    <li><strong>Status:</strong> <span class="badge badge-status"><%= ticket.status.humanize %></span></li>
+    <li><strong>SLA:</strong> <span class="badge <%= ticket.overdue? ? 'badge-overdue' : 'badge-sla' %>"><%= ticket.sla_state.humanize %></span></li>
+    <li><strong>Agente responsavel:</strong> <%= ticket.agent&.name || "Nao atribuido" %></li>
+  </ul>
+
+  <div class="actions-row">
+    <% if ticket.agent_id.blank? || ticket.agent_id != current_user.id %>
+      <%= button_to "Assumir ticket", assign_agent_ticket_path(ticket), method: :patch, class: "btn" %>
+    <% end %>
+  </div>
+
+  <% if allowed_statuses.any? %>
+    <div class="actions-row">
+      <strong>Atualizar status:</strong>
+      <% allowed_statuses.each do |next_status| %>
+        <%= button_to next_status.humanize, change_status_agent_ticket_path(ticket, status: next_status), method: :patch, class: "btn" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

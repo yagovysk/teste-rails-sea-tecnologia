@@ -1,0 +1,5 @@
+<%= turbo_stream.replace "ticket_status" do %>
+  <%= turbo_frame_tag "ticket_status" do %>
+    <%= render "status_panel", ticket: @ticket %>
+  <% end %>
+<% end %>
